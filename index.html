@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داشبورد مهندسی انتخاب تجهیزات اختلاط | Mixing Equipment Selector</title>
+<style>
+:root {
+  --navy: #0f172a;
+  --navy-light: #1e293b;
+  --teal: #0d9488;
+  --teal-light: #14b8a6;
+  --teal-subtle: #f0fdfa;
+  --teal-border: #99f6e4;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent-amber: #f59e0b;
+  --accent-blue: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Vazirmatn", Tahoma, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand p {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-top: 0.25rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-primary {
+  background-color: var(--teal);
+  color: white;
+}
+.btn-primary:hover {
+  background-color: var(--teal-light);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: #cbd5e1;
+  color: white;
+}
+.btn-outline:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+main.container {
+  max-width: 1400px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  main.container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.card h2, .card h3 {
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--teal-subtle);
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--navy-light);
+}
+
+select, input[type="text"] {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  outline: none;
+}
+
+select:focus, input[type="text"]:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.badge-teal {
+  background: var(--teal-subtle);
+  color: var(--teal);
+  border: 1px solid var(--teal-border);
+}
+
+.details-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.metric-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  border-right: 4px solid var(--teal);
+}
+
+.metric-card.alt {
+  border-right-color: var(--accent-blue);
+}
+
+.metric-card.warning {
+  border-right-color: var(--accent-amber);
+}
+
+.metric-card.flow {
+  border-right-color: #6366f1;
+}
+
+.metric-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.metric-val {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 0.82rem;
+}
+
+table.data-table th {
+  background-color: #f1f5f9;
+  color: var(--navy);
+  padding: 0.75rem 0.6rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+table.data-table td {
+  padding: 0.75rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  color: #334155;
+}
+
+table.data-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+table.data-table tbody tr:hover {
+  background-color: var(--teal-subtle);
+}
+
+table.data-table tbody tr.active-row {
+  background-color: #ccfbf1;
+  font-weight: 600;
+}
+
+.glossary-item {
+  border-bottom: 1px dashed var(--border);
+  padding: 0.5rem 0;
+}
+
+.glossary-item:last-child {
+  border-bottom: none;
+}
+
+.glossary-term {
+  font-weight: 700;
+  color: var(--teal);
+  font-size: 0.82rem;
+}
+
+.glossary-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.callout {
+  background: #eff6ff;
+  border-right: 4px solid var(--accent-blue);
+  padding: 0.85rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #1e3a8a;
+  line-height: 1.5;
+  margin-top: 0.8rem;
+}
+
+.tank-svg-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+  margin-top: 0.5rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+@media print {
+  header button, .sidebar {
+    display: none !important;
+  }
+  main.container {
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🎛️ راهنمای جامع انتخاب تجهیزات و پروانه‌های اختلاط</h1>
+      <p>ابزار غربال‌گری مقدماتی و کیفی فرآیندهای صنعتی اختلاط سیالات (Preliminary Qualitative Selection)</p>
+      <p style="margin-top:0.45rem; color:#ffffff; font-weight:700;">نام دانشجو: مهشاد مظفری</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+      <button class="btn-primary" onclick="resetFilters()">🔄 بازنشانی فیلترها</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- SIDEBAR CONTROLS & GLOSSARY -->
+  <aside class="sidebar">
+    <div class="card">
+      <h2>فیلترهای جستجو <span class="badge badge-teal" id="count-badge">15 عملیات</span></h2>
+      
+      <div class="form-group">
+        <label for="system-select">۱. سیستم فازی (Phase System)</label>
+        <select id="system-select" onchange="onSystemChange()">
+          <option value="all">-- همه سیستم‌ها (۴ گروه) --</option>
+          <option value="miscible">مایعات امتزاج‌پذیر (Miscible liquids)</option>
+          <option value="solid_liquid">جامد - مایع (Solid - Liquid)</option>
+          <option value="liquid_liquid">مایع - مایع (Liquid - Liquid)</option>
+          <option value="gas_liquid">گاز - مایع (Gas - Liquid)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="operation-select">۲. عملیات فرآیندی (Process Operation)</label>
+        <select id="operation-select" onchange="onOperationChange()">
+          <option value="all">-- همه عملیات‌ها --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="search-input">۳. جستجوی متنی آزاد</label>
+        <input type="text" id="search-input" placeholder="جستجو بر اساس نام، پروانه، کلمه کلیدی..." oninput="onSearchInput()">
+      </div>
+    </div>
+
+    <!-- TANK SCHEMATIC SVG -->
+    <div class="card">
+      <h3>شماتیک مخزن و اختلاط صنعتی</h3>
+      <div class="tank-svg-box">
+        <svg viewBox="0 0 200 220" width="160" height="176" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tank Outline -->
+          <rect x="30" y="30" width="140" height="150" rx="20" ry="20" fill="#f0fdfa" stroke="#0f172a" stroke-width="3" />
+          <!-- Liquid Level -->
+          <line x1="32" y1="65" x2="168" y2="65" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,4" />
+          <path d="M 32 65 Q 65 60 100 65 T 168 65" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <!-- Baffles -->
+          <rect x="32" y="55" width="6" height="110" fill="#64748b" />
+          <rect x="162" y="55" width="6" height="110" fill="#64748b" />
+          <!-- Motor & Shaft -->
+          <rect x="85" y="10" width="30" height="20" fill="#0f172a" rx="2" />
+          <line x1="100" y1="30" x2="100" y2="150" stroke="#0f172a" stroke-width="4" />
+          <!-- Impeller Hub & Blades -->
+          <circle cx="100" cy="140" r="6" fill="#0d9488" />
+          <polygon points="100,137 60,128 65,148 100,143" fill="#0d9488" />
+          <polygon points="100,137 140,128 135,148 100,143" fill="#0d9488" />
+          <!-- Flow Circulation Lines -->
+          <path d="M 60 150 C 45 165 45 120 70 110" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="2,2" />
+          <path d="M 140 150 C 155 165 155 120 130 110" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="2,2" />
+          <text x="100" y="200" text-anchor="middle" font-size="10" fill="#64748b" font-family="sans-serif">شمای مخزن مجهز به بفل و پروانه</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- TECHNICAL GLOSSARY -->
+    <div class="card">
+      <h3>واژه‌نامه و کدهای اختصاری پروانه‌ها</h3>
+      <div class="glossary-item">
+        <div class="glossary-term">P (Propeller)</div>
+        <div class="glossary-desc">پروانه دریایی / ملخی؛ ایجاد جریان محوری قوی، سرعت دورانی بالا، ویسکوزیته معمولاً تا حدود 3 Pa·s (3000 cP).</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">PBT (Pitched Blade Turbine)</div>
+        <div class="glossary-desc">توربین با پره‌های شیب‌دار (معمولاً ۴۵ درجه)؛ تولید جریان ترکیبی محوری-شعاعی، مناسب تعلیق جامدات و واکنش.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">FBT (Flat Blade Turbine)</div>
+        <div class="glossary-desc">توربین با پره‌های تخت عمودی؛ جریان شعاعی با تنش برشی بالا، مناسب دیسپرسیون و امولسیون‌سازی.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">DFBT (Disk Flat Blade Turbine)</div>
+        <div class="glossary-desc">توربین راشتون دیسک‌دار تخت؛ مانع از بای‌پاس گاز از شفت، برترین گزینه برای پراکندگی و جذب گاز-مایع.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">CD6 (Chemineer CD6 Impeller)</div>
+        <div class="glossary-desc">پروانه با تیغه‌های مقعر با بازده بالا اختصاصی کمینیر برای بارگذاری بالای فاز گاز و کاهش پدیده flooding.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Hydrofoils (هیدروفویل‌ها)</div>
+        <div class="glossary-desc">پروانه‌های مدرن با مقطع ایرفویل (مانند HE-3، A310) با راندمان جریان بسیار بالا و مصرف توان حداقلی.</div>
+      </div>
+
+      <div class="callout">
+        <strong>📌 یادداشت مرجع ویسکوزیته و حدود کاربرد:</strong><br>
+        پروانه‌های ملخی معمولاً تا حدود 3 Pa·s (3000 cP) کاربرد دارند. توربین‌ها و لنگری‌ها (Anchors) تا حدود 50 Pa·s (50000 cP) استفاده می‌شوند. برای ویسکوزیته‌های بالاتر، نوارهای مارپیچی (Helical Ribbons) ترجیح داده می‌شوند. این حدود فقط راهنمای مقدماتی و کیفی بوده و مبنای سایزبندی دقیق مکانیکی و فرآیندی نیست.
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN DETAILS & COMPARISON TABLE -->
+  <section class="details-panel">
+    <!-- SELECTED OPERATION CARDS -->
+    <div class="card" id="detail-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <span class="badge badge-teal" id="detail-system-badge">مایعات امتزاج‌پذیر</span>
+          <h2 id="detail-op-title" style="margin-top:0.4rem; border:none; margin-bottom:0;">حرارت‌دهی (Heating)</h2>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted); text-align:left;">
+          منبع: Dec 2001, Section XII-A, p.15/29
+        </div>
+      </div>
+
+      <div class="metrics-grid" style="margin-top:1.25rem;">
+        <div class="metric-card">
+          <div class="metric-title">⚙️ پروانه‌های توصیه شده (Recommended Impellers)</div>
+          <div class="metric-val" id="detail-impellers">P, PBT, Hydrofoils</div>
+        </div>
+
+        <div class="metric-card alt">
+          <div class="metric-title">🔄 تجهیزات جایگزین (Alternative Equipment)</div>
+          <div class="metric-val" id="detail-alt">Pump-through shell-and-tube exchanger (مبدل پوسته‌ولوله‌ای جریانی)</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-title">📐 معیار سنجش عملیات (Primary Measure)</div>
+          <div class="metric-val" id="detail-measure">نرخ انتقال حرارت (Rate)</div>
+        </div>
+
+        <div class="metric-card warning">
+          <div class="metric-title">⚠️ پیامد اختلاط بیش از حد (Excessive Mixing)</div>
+          <div class="metric-val" id="detail-excessive">اثر خاصی ندارد، به جز افزایش اختلاط برگشتی</div>
+        </div>
+
+        <div class="metric-card flow" style="grid-column: 1 / -1;">
+          <div class="metric-title">🌊 تقابل دبی و تنش برشی (Flow vs. Shear Effects)</div>
+          <div class="metric-val" id="detail-flow">دبی بالا فرآیند را بهبود می‌بخشد، تنش برشی عملاً اثری ندارد</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <div class="card">
+      <h3>جدول تطبیقی فرآیندهای اختلاط (کلیک روی هر سطر جهت نمایش جزئیات)</h3>
+      <div class="table-responsive">
+        <table class="data-table" id="ops-table">
+          <thead>
+            <tr>
+              <th>سیستم فازی</th>
+              <th>عملیات فرآیندی</th>
+              <th>پروانه‌های پیشنهادی</th>
+              <th>تجهیز جایگزین</th>
+              <th>معیار موفقیت</th>
+              <th>اختلاط بیش از حد</th>
+              <th>نقش دبی / برش</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>نام دانشجو: مهشاد مظفری</p>
+  <p>طراحی شده بر اساس استاندارد و مراجع مهندسی شیمی و فرآیند (Mixing Equipment Preliminary Selection, Dec 2001). بدون وابستگی خارجی - کاملاً آفلاین.</p>
+</footer>
+
+<script>
+const mixingData = [{"system_id": "miscible", "system_fa": "مایعات امتزاج‌پذیر (Miscible liquids)", "op_id": "heating", "op_fa": "حرارت‌دهی (Heating)", "impellers": "P, PBT, Hydrofoils", "alt_equipment": "Pump-through shell-and-tube exchanger (مبدل پوسته‌ولوله‌ای جریانی)", "measure": "نرخ انتقال حرارت (Rate)", "excessive_mixing": "اثر خاصی ندارد، به جز افزایش اختلاط برگشتی (None except backmixing increased)", "flow_shear": "دبی بالا فرآیند را بهبود می‌بخشد، تنش برشی عملاً اثری ندارد (High flow enhances process, shear essentially no effect)"}, {"system_id": "miscible", "system_fa": "مایعات امتزاج‌پذیر (Miscible liquids)", "op_id": "cooling", "op_fa": "سرمایش (Cooling)", "impellers": "P, PBT, Hydrofoils", "alt_equipment": "Reflux condenser for cooling (کندانسور بازگشتی برای خنک‌کاری)", "measure": "نرخ انتقال حرارت (Rate)", "excessive_mixing": "کاهش حذف حرارت، افزایش اختلاط برگشتی (Heat removal decreases, backmixing increases)", "flow_shear": "دبی بالا فرآیند را بهبود می‌بخشد، تنش برشی عملاً اثری ندارد (High flow enhances process, shear essentially no effect)"}, {"system_id": "miscible", "system_fa": "مایعات امتزاج‌پذیر (Miscible liquids)", "op_id": "reaction", "op_fa": "واکنش شیمیایی (Chemical reaction)", "impellers": "P, PBT, Hydrofoils", "alt_equipment": "Pipe, tee, in-line mixer, airlift, pump-around loop, jet (خط‌لوله، سه‌راهی، میکسر درون‌خطی، ایرلیفت، لوپ گردشی، جت)", "measure": "نرخ واکنش، عدم تولید محصولات جانبی نامطلوب (Rate, absence of undesirable side-products)", "excessive_mixing": "اثر خاصی ندارد، به جز افزایش اختلاط برگشتی (None except backmixing increases)", "flow_shear": "دبی بالا فرآیند را بهبود می‌بخشد، تنش برشی عملاً اثری ندارد (High flow enhances process, shear essentially no effect)"}, {"system_id": "miscible", "system_fa": "مایعات امتزاج‌پذیر (Miscible liquids)", "op_id": "blending", "op_fa": "مخلوط‌سازی / همگن‌سازی (Blending)", "impellers": "P, PBT, Hydrofoils", "alt_equipment": "Pipe, tee, in-line mixer, airlift, pump-around loop, jet (خط‌لوله، سه‌راهی، میکسر درون‌خطی، ایرلیفت، لوپ گردشی، جت)", "measure": "یکنواختی، گردش سریع محتوای مخزن (Uniformity, rapid tank turnover)", "excessive_mixing": "اثر خاصی ندارد، به جز افزایش اختلاط برگشتی (None except backmixing increases)", "flow_shear": "دبی بالا فرآیند را بهبود می‌بخشد، تنش برشی عملاً اثری ندارد (High flow enhances process, shear essentially no effect)"}, {"system_id": "solid_liquid", "system_fa": "جامد - مایع (Solid - Liquid)", "op_id": "dissolving", "op_fa": "انحلال (Dissolving)", "impellers": "P, PBT, FBT, Hydrofoils", "alt_equipment": "Jets, colloid mill, homogenizer (جت‌ها، آسیاب کلوئیدی، هموژنایزر)", "measure": "نرخ انحلال (Rate)", "excessive_mixing": "نامشخص در منبع (—)", "flow_shear": "نامشخص در منبع (—)"}, {"system_id": "solid_liquid", "system_fa": "جامد - مایع (Solid - Liquid)", "op_id": "melting", "op_fa": "ذوب‌کردن (Melting)", "impellers": "P, PBT, FBT, Hydrofoils", "alt_equipment": "Jets, colloid mill, homogenizer (جت‌ها، آسیاب کلوئیدی، هموژنایزر)", "measure": "نرخ ذوب (Rate)", "excessive_mixing": "نامشخص در منبع (—)", "flow_shear": "نامشخص در منبع (—)"}, {"system_id": "solid_liquid", "system_fa": "جامد - مایع (Solid - Liquid)", "op_id": "leaching", "op_fa": "شستشوی شیمیایی / لیچینگ (Leaching)", "impellers": "P, PBT, FBT, Hydrofoils", "alt_equipment": "Jets, colloid mill, homogenizer (جت‌ها، آسیاب کلوئیدی، هموژنایزر)", "measure": "نرخ استخراج (Rate)", "excessive_mixing": "نامشخص در منبع (—)", "flow_shear": "نامشخص در منبع (—)"}, {"system_id": "solid_liquid", "system_fa": "جامد - مایع (Solid - Liquid)", "op_id": "solids_suspension", "op_fa": "تعلیق ذرات جامد (Solids suspension)", "impellers": "P, PBT, FBT, Hydrofoils", "alt_equipment": "Jets, colloid mill, homogenizer (جت‌ها، آسیاب کلوئیدی، هموژنایزر)", "measure": "حرکت ذرات کف، تعلیق از کف، تعلیق یکنواخت (Bottom motion, offbottom suspension, uniform suspension)", "excessive_mixing": "شکسته شدن ذرات شکننده (Friable particles broken)", "flow_shear": "دبی بالا عموماً مفید است؛ برش ممکن است ذرات ترد را خرد کند (High flow generally beneficial, shear may break friable particles)"}, {"system_id": "solid_liquid", "system_fa": "جامد - مایع (Solid - Liquid)", "op_id": "crystallization", "op_fa": "کریستالیزاسیون (Crystallization)", "impellers": "P, PBT, FBT, Hydrofoils", "alt_equipment": "Jets, colloid mill, homogenizer (جت‌ها، آسیاب کلوئیدی، هموژنایزر)", "measure": "نرخ کریستالیزاسیون، یکنواختی اندازه کریستال (Rate, crystal size uniformity)", "excessive_mixing": "شکسته شدن کریستال‌ها، امکان تشکیل هسته‌های زاید بیشتر (Crystals broken, more nuclei may form)", "flow_shear": "دبی بالا عموماً مفید است؛ برش ممکن است کریستال‌ها را بشکند (High flow generally beneficial, shear may break friable particles)"}, {"system_id": "solid_liquid", "system_fa": "جامد - مایع (Solid - Liquid)", "op_id": "slurrying", "op_fa": "تولید دوغاب (Slurrying)", "impellers": "P, PBT, FBT, Hydrofoils", "alt_equipment": "Jets, colloid mill, homogenizer (جت‌ها، آسیاب کلوئیدی، هموژنایزر)", "measure": "شکستن کلوخه‌ها و ترشدن ذرات (Agglomerate breakup, particle wetting)", "excessive_mixing": "شکسته شدن ذرات شکننده (Friable particles broken)", "flow_shear": "تنش برشی برای شکستن توده‌ها لازم است؛ اگر مرحله بعد فیلتراسیون باشد برش بالا نامطلوب است (Shear needed to break agglomerates; high shear undesirable if filtration follows)"}, {"system_id": "liquid_liquid", "system_fa": "مایع - مایع (Liquid - Liquid)", "op_id": "dispersion", "op_fa": "پراکندگی مایع در مایع (Dispersion)", "impellers": "PBT, FBT, Some Hydrofoils", "alt_equipment": "In-line mixer in continuous operation (میکسر خطی در فرآیند پیوسته)", "measure": "تعلیق یکنواخت، سهولت جداسازی و شکست دیسپرسیون (Uniform suspension, ease of breaking dispersion)", "excessive_mixing": "ایجاد امولسیون‌های سخت‌شکن، افزایش اختلاط برگشتی (Difficult-to-break emulsions, backmixing increases)", "flow_shear": "تعادل بین دبی و برش: برش برای شکستن قطرات، دبی برای عبور سیال از ایمپلر (Balance flow & shear: shear for droplet breakup, flow moves material through impeller)"}, {"system_id": "liquid_liquid", "system_fa": "مایع - مایع (Liquid - Liquid)", "op_id": "extraction", "op_fa": "استخراج مایع-مایع (Extraction)", "impellers": "PBT, FBT, Some Hydrofoils", "alt_equipment": "In-line mixer in continuous operation (میکسر خطی در فرآیند پیوسته)", "measure": "نرخ انتقال جرم، راندمان، سهولت شکست دیسپرسیون (Rate, efficiency, ease of breaking dispersion)", "excessive_mixing": "ایجاد امولسیون‌های پایدار سخت‌شکن، افزایش اختلاط برگشتی (Difficult-to-break emulsions, backmixing increases)", "flow_shear": "تعادل بین دبی و برش: برش برای شکستن قطرات، دبی برای عبور سیال از ایمپلر (Balance flow & shear: shear for droplet breakup, flow moves material through impeller)"}, {"system_id": "liquid_liquid", "system_fa": "مایع - مایع (Liquid - Liquid)", "op_id": "emulsification", "op_fa": "امولسیون‌سازی (Emulsification)", "impellers": "PBT, FBT, Some Hydrofoils", "alt_equipment": "Colloid mill, homogenizer, high-shear impellers (آسیاب کلوئیدی، هموژنایزر، پروانه‌های برش‌بالا)", "measure": "نرخ تشکیل، یکنواختی اندازه قطرات (Rate, particle size uniformity)", "excessive_mixing": "تولید بیش از حد قطرات بسیار ریز (Too-small particles)", "flow_shear": "تعادل بین دبی و برش: تنش برشی بالا عامل کلیدی کاهش اندازه قطرات (Balance flow & shear: high shear governs droplet reduction)"}, {"system_id": "gas_liquid", "system_fa": "گاز - مایع (Gas - Liquid)", "op_id": "gas_dispersion", "op_fa": "پراکندگی گاز در مایع (Gas dispersion)", "impellers": "DFBT, CD6", "alt_equipment": "In-line mixer in continuous operation, bubble column (میکسر خطی پیوسته، ستون حباب)", "measure": "تماس مؤثر بخار-مایع / فاز گاز و مایع (Efficient vapor-liquid contacting)", "excessive_mixing": "ایجاد کف‌های سخت‌شکن، افزایش اختلاط برگشتی (Hard-to-break foams, backmixing increases)", "flow_shear": "تعادل بین دبی و برش: برش برای شکستن حباب‌ها و دبی برای توزیع در حجم مخزن (Balance flow & shear)"}, {"system_id": "gas_liquid", "system_fa": "مایع - گاز (Gas - Liquid)", "op_id": "gas_absorption", "op_fa": "جذب گاز (Absorption)", "impellers": "DFBT, CD6", "alt_equipment": "In-line mixer in continuous operation, bubble column (میکسر خطی پیوسته، ستون حباب)", "measure": "نرخ جذب، راندمان، سهولت جداسازی کف (Rate, efficiency, ease of foam separation)", "excessive_mixing": "ایجاد کف‌های پایدار، افزایش اختلاط برگشتی (Hard-to-break foams, backmixing increases)", "flow_shear": "تعادل بین دبی و برش (Balance flow & shear: shear creates gas area, flow disperses)"}];
+
+let currentSystem = 'all';
+let currentOp = 'all';
+let searchQuery = '';
+let selectedRowIndex = 0;
+
+function populateOperations(systemFilter) {
+  const opSelect = document.getElementById('operation-select');
+  const prevVal = opSelect.value;
+  opSelect.innerHTML = '<option value="all">-- همه عملیات‌ها --</option>';
+
+  const filtered = systemFilter === 'all' 
+    ? mixingData 
+    : mixingData.filter(d => d.system_id === systemFilter);
+
+  filtered.forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item.op_id;
+    opt.textContent = item.op_fa;
+    opSelect.appendChild(opt);
+  });
+
+  if ([...opSelect.options].some(o => o.value === prevVal)) {
+    opSelect.value = prevVal;
+  } else {
+    opSelect.value = 'all';
+  }
+}
+
+function getFilteredData() {
+  return mixingData.filter(item => {
+    const matchSystem = currentSystem === 'all' || item.system_id === currentSystem;
+    const matchOp = currentOp === 'all' || item.op_id === currentOp;
+    const query = searchQuery.trim().toLowerCase();
+    const matchSearch = !query || 
+      item.system_fa.toLowerCase().includes(query) ||
+      item.op_fa.toLowerCase().includes(query) ||
+      item.impellers.toLowerCase().includes(query) ||
+      item.alt_equipment.toLowerCase().includes(query) ||
+      item.measure.toLowerCase().includes(query) ||
+      item.flow_shear.toLowerCase().includes(query);
+    return matchSystem && matchOp && matchSearch;
+  });
+}
+
+function renderTable() {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  const filtered = getFilteredData();
+  
+  document.getElementById('count-badge').textContent = filtered.length + ' عملیات';
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">موردی منطبق با فیلترهای جستجو یافت نشد.</td></tr>';
+    return;
+  }
+
+  filtered.forEach((item, idx) => {
+    const tr = document.createElement('tr');
+    if (item.op_id === mixingData[selectedRowIndex]?.op_id) {
+      tr.classList.add('active-row');
+    }
+    tr.tabIndex = 0;
+    tr.setAttribute('role', 'button');
+    tr.setAttribute('aria-label', item.op_fa);
+
+    tr.innerHTML = `
+      <td><strong>${item.system_fa}</strong></td>
+      <td>${item.op_fa}</td>
+      <td><span class="badge badge-teal">${item.impellers}</span></td>
+      <td>${item.alt_equipment}</td>
+      <td>${item.measure}</td>
+      <td>${item.excessive_mixing}</td>
+      <td>${item.flow_shear}</td>
+    `;
+
+    tr.addEventListener('click', () => {
+      selectOperationById(item.op_id);
+    });
+
+    tr.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectOperationById(item.op_id);
+      }
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+function selectOperationById(opId) {
+  const idx = mixingData.findIndex(d => d.op_id === opId);
+  if (idx !== -1) {
+    selectedRowIndex = idx;
+    updateDetailView(mixingData[idx]);
+    renderTable();
+  }
+}
+
+function updateDetailView(item) {
+  if (!item) return;
+  document.getElementById('detail-system-badge').textContent = item.system_fa;
+  document.getElementById('detail-op-title').textContent = item.op_fa;
+  document.getElementById('detail-impellers').textContent = item.impellers;
+  document.getElementById('detail-alt').textContent = item.alt_equipment;
+  document.getElementById('detail-measure').textContent = item.measure;
+  document.getElementById('detail-excessive').textContent = item.excessive_mixing;
+  document.getElementById('detail-flow').textContent = item.flow_shear;
+}
+
+function onSystemChange() {
+  currentSystem = document.getElementById('system-select').value;
+  populateOperations(currentSystem);
+  currentOp = 'all';
+  renderTable();
+  const filtered = getFilteredData();
+  if (filtered.length > 0) {
+    selectOperationById(filtered[0].op_id);
+  }
+}
+
+function onOperationChange() {
+  currentOp = document.getElementById('operation-select').value;
+  renderTable();
+  const filtered = getFilteredData();
+  if (filtered.length > 0) {
+    selectOperationById(filtered[0].op_id);
+  }
+}
+
+function onSearchInput() {
+  searchQuery = document.getElementById('search-input').value;
+  renderTable();
+  const filtered = getFilteredData();
+  if (filtered.length > 0) {
+    selectOperationById(filtered[0].op_id);
+  }
+}
+
+function resetFilters() {
+  document.getElementById('system-select').value = 'all';
+  currentSystem = 'all';
+  populateOperations('all');
+  document.getElementById('operation-select').value = 'all';
+  currentOp = 'all';
+  document.getElementById('search-input').value = '';
+  searchQuery = '';
+  selectedRowIndex = 0;
+  updateDetailView(mixingData[0]);
+  renderTable();
+}
+
+// Initialize
+populateOperations('all');
+updateDetailView(mixingData[0]);
+renderTable();
+</script>
+
+</body>
+</html>
